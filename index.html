@@ -68,7 +68,7 @@ function hd(x){return Math.floor(Number(x)/10)}
 function idiomPool(){return ['龙马精神','鸡犬升天','虎头蛇尾','马到成功','羊肠小道','猴年马月','猪朋狗友','鼠目寸光','牛气冲天','兔死狐悲','龙飞凤舞','蛇鼠一窝']}
 var common=[
 ['单数双数',function(pr){var s=prevS(pr),par=Number(s.c)%2?'单':'双',zs=zTop(pr,5,2);return {t:par+'数+'+zs.join(''),hit:function(res){return (Number(res.c)%2?'单':'双')===par||zs.indexOf(res.z)>=0}}}],
-['一肖一码',function(pr){var zs=zTop(pr,5,10),cd=nTop(pr,5,1)[0]||'—';return {t:'七肖'+zs.slice(0,7).join('')+' 码'+cd,hit:function(res){return zs.slice(0,7).indexOf(res.z)>=0||res.c===cd}}}],
+['七肖一码',function(pr){var zs=zTop(pr,5,10),cd=nTop(pr,5,1)[0]||'—';return {t:'七肖'+zs.slice(0,7).join('')+' 码'+cd,hit:function(res){return zs.slice(0,7).indexOf(res.z)>=0||res.c===cd}}}],
 ['杀肖',function(pr){var z=zLow(pr,10,1)[0];return {t:'杀'+z,hit:function(res){return res.z!==z}}}],
 ['成语平特',function(pr){var s=prevS(pr),idioms=idiomPool(),id=idioms[(Number(s.c)||0)%idioms.length]||idioms[0],zs=id.split('').filter(function(x){return ZODIAC_ORDER.indexOf(x)>=0});return {t:id,hit:function(res){return zs.indexOf(res.z)>=0}}}],
 ['四不像',function(pr){var zs=zTop(pr,5,4);return {t:'身'+zs[0]+' 尾'+zs[1]+' 耳'+zs[2]+' 脸'+zs[3],hit:function(res){return zs.indexOf(res.z)>=0}}}],

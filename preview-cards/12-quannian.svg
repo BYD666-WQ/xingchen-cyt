@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="234" height="250" viewBox="0 0 234 250" role="img" aria-labelledby="cardTitle cardDesc" data-card="12-quannian" data-params="title,main,desc,issue">
+<title id="cardTitle">全年资料</title><desc id="cardDesc">全年开奖 · 资料归档</desc>
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d7249"/><stop offset="1" stop-color="#2b8a5d"/></linearGradient>
+ <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#dce9dd"/></pattern>
+ <clipPath id="round"><rect width="234" height="250" rx="5"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="234" height="250" fill="#fbfdf8"/>
+ <rect y="35" width="234" height="180" fill="url(#dots)" opacity=".65"/>
+ <path d="M0 5a5 5 0 0 1 5-5h224a5 5 0 0 1 5 5v30H0z" fill="url(#top)"/>
+ <text id="card-title" data-field="title" x="13" y="23" font-size="11" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-weight="700" fill="#f6fff5" letter-spacing=".8">全年资料</text>
+ 
+  <rect x="26" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="37.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">1</text><rect x="57" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="68.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">2</text><rect x="88" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="99.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">3</text><rect x="119" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="130.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">4</text><rect x="150" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="161.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">5</text><rect x="181" y="56" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="192.5" y="84" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">6</text><rect x="26" y="91" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="37.5" y="119" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">7</text><rect x="57" y="91" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="68.5" y="119" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">8</text><rect x="88" y="91" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="99.5" y="119" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">9</text><rect x="119" y="91" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="130.5" y="119" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">10</text><rect x="150" y="91" width="23" height="25" rx="3" fill="#f6edd9" stroke="#b78b47"/><text x="161.5" y="119" text-anchor="middle" font-size="8" fill="#b78b47" font-weight="700">11</text><rect x="181" y="91" width="23" height="25" rx="3" fill="#eef6ee" stroke="#d5e5d7"/><text x="192.5" y="119" text-anchor="middle" font-size="8" fill="#7c927e" font-weight="700">12</text>
+ 
+ <text id="card-main" data-field="main" x="117" y="155" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="48" font-weight="900" fill="#1f7a4d">2026</text>
+ <text id="card-desc" data-field="desc" x="13" y="218" font-size="9.5" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-weight="700" fill="#738477" letter-spacing=".2">全年开奖 · 资料归档</text>
+ <rect x="158" y="225" width="63" height="17" rx="3" fill="#b78b47" opacity=".1"/>
+ <text id="card-issue" data-field="issue" x="189.5" y="236.5" text-anchor="middle" font-size="7.5" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-weight="700" fill="#b78b47">2026</text>
+</g>
+<rect x=".5" y=".5" width="233" height="249" rx="5" fill="none" stroke="#d5e3d6"/>
+</svg>

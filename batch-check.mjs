@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+const html=fs.readFileSync('preview-top.html','utf8');
+const blocks=[...html.matchAll(/<section class="block"[^>]*>[\s\S]*?<div class="bh"><h2>([^<]+)<\/h2>[\s\S]*?<\/section>/g)];
+for(const b of blocks){const name=b[1];if(/现场摇奖|大数据/.test(name))continue;const rows=[...b[0].matchAll(/<div class="row">([\s\S]*?)<\/div>/g)].map(x=>x[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()).slice(0,6);if(!rows.length)continue;const recs=rows.map(r=>{const m=r.match(/(?:平特一肖|一肖一码|七肖一码|九肖中特|五肖中特|绝杀三肖|绝杀五肖|四不像|三期必开|买啥开啥|绝杀七尾|平特二肖|平特二尾|主一防一波|来财16码|平特三尾|绝杀三尾|连肖3|四肖回补|平特一尾):\s*(.*?)\s*开:/);return m?m[1].trim():''});const uniq=new Set(recs).size;const missing=rows.some(r=>!r.includes('开:')||(!r.includes('准')&&!r.includes('错')));console.log(name+' | 6行去重组合='+uniq+' | 疑似写死='+(uniq<3?'是':'否')+' | 缺字段='+(missing?'是':'否'))}

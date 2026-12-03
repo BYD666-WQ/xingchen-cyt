@@ -27,9 +27,9 @@
   <path d="M44 104c-10 7-13 16-9 24M52 112c-6 8-7 16-3 23" stroke="#b78b47" stroke-width="1.4"/>
   <path d="M0 171h226" stroke="#b78b47" stroke-width=".8" opacity=".4"/>
  </g>
- <text id="banner-kicker" data-field="kicker" x="36" y="38" font-family="Arial,'PingFang SC',sans-serif" font-size="9" font-weight="700" letter-spacing="2.4" fill="#2f7450">104401.COM / 开奖资料</text>
- <text id="banner-site" data-field="site" x="36" y="76" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="1" fill="#183d2a">新香港开奖资料</text>
- <text id="banner-sub" data-field="sub" x="36" y="99" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#548162">开奖结果 · 生肖资料 · 历史记录</text>
+ <text id="banner-kicker" data-field="kicker" x="36" y="38" font-family="Arial,'PingFang SC',sans-serif" font-size="9" font-weight="700" letter-spacing="2.4" fill="#2f7450" paint-order="stroke fill" stroke="#ffffff" stroke-width="1.5">104401.COM / 开奖资料</text>
+ <text id="banner-site" data-field="site" x="36" y="76" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="1" fill="#183d2a" paint-order="stroke fill" stroke="#ffffff" stroke-width="2.2">新香港开奖资料</text>
+ <text id="banner-sub" data-field="sub" x="36" y="99" font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#548162" paint-order="stroke fill" stroke="#ffffff" stroke-width="1.5">开奖结果 · 生肖资料 · 历史记录</text>
  <g font-family="'PingFang SC','Microsoft YaHei',Arial,sans-serif" font-size="10" font-weight="700">
   <rect x="36" y="116" width="88" height="25" rx="12.5" fill="#1f7a4d"/>
   <text id="banner-tag-1" data-field="tag1" x="80" y="132" text-anchor="middle" fill="#f4fff5">开奖速报</text>

@@ -213,7 +213,7 @@ function datum(title,h,i){
   else if(title.indexOf('斩尾')>=0){var k=[pt,(pt+1)%10,(pt+2)%10];rec='杀尾 '+k.join(' ')+'（保留尾 '+[0,1,2,3,4,5,6,7,8,9].filter(function(x){return k.indexOf(x)<0}).join(' ')+'）';ok=k.indexOf(tail)<0}
   else if(title.indexOf('连肖')>=0){var zl=zlist(pn).slice(0,3);rec='连肖'+zl.join('');ok=zl.indexOf(s.z)>=0}
   else if(title.indexOf('四肖')>=0){var z4=zlist(pn).slice(0,4);rec='四肖'+z4.join('');ok=z4.indexOf(s.z)>=0}
-  else if(title.indexOf('主防')>=0){var main=ps.color||'红',df=(main==='红'?'蓝':'红');rec='主'+main+' 防'+df+'波';if(s.color===main){ok=true;res='准'}else if(s.color===df){ok=true;res='防'}else{ok=false;res='错'}}
+  else if(title.indexOf('主防')>=0){var main=ps.color||'红',df=(main==='红'?'蓝':'红');rec='主'+main+' 防'+df+'波';if(s.color===main){ok=true;res='准'}else if(s.color===df){ok=true;res='准(防)'}else{ok=false;res='错'}}
   else{rec='综合资料 · '+(ps.z||'')}
   return {iss:shortIssue(h.issue)+'期',rec:rec,open:open,ok:ok,res:res||(ok?'准':'错')}
 }

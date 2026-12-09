@@ -203,7 +203,7 @@ function znext(z){var o=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','
 function tailOf(c){return String(Number(c||0)%10)}
 function datum(title,h,i){
   var prev=prevOf(i),pn=norm(prev.nums),ps=pn[6]||{},ns=norm(h.nums),s=ns[6]||{},open=(s.c||'--')+' '+(s.z||''),rec='',ok=false,res='';
-  var pt=tailOf(ps.c),tail=tailOf(s.c);
+  var pt=Number(tailOf(ps.c))||0,tail=Number(tailOf(s.c))||0;
   if(title.indexOf('平特双肖')>=0){var a=ps.z||'鼠',b=znext(a);rec='平特肖'+a+b;ok=(s.z===a||s.z===b)}
   else if(title.indexOf('平特一肖')>=0){var z=znext(ps.z);rec='平特肖'+z+z+'肖';ok=s.z===z}
   else if(title.indexOf('平特三尾')>=0){var t3=[pt,(pt+1)%10,(pt+2)%10];rec='平特尾'+t3.join('/');ok=t3.indexOf(tail)>=0}

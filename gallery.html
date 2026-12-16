@@ -1,1 +1,41 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>彩运通 · 图库</title><style>*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:#eef6ef;font-family:sans-serif;color:#222}.wrap{width:390px;max-width:100%;margin:0 auto;padding:12px 4px 24px}.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2e7b57;padding:6px 4px 8px}.hd b{font-size:20px;color:#2e7b57}.hd a{font-size:13px;color:#2e7b57;text-decoration:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.card{background:#fff;border:1px solid #2e7b57;padding:6px}.card svg{width:100%;height:64px;display:block}.card b{display:block;font-size:13px;margin-top:4px}.note{font-size:11px;color:#777;margin:12px 4px}</style></head><body><div class="wrap"><div class="hd"><b>彩运通 · 精选图库</b><a href="index.html">返回首页</a></div><div class="grid" id="g"></div><p class="note">6 张本地 SVG 生肖球图，不使用外部图片。</p></div><script>var Z=['马','蛇','龙','兔','虎','牛','鼠','猪','狗','鸡','猴','羊'];var C=['#b52d33','#2e6b9a','#2d7554'];function svg(i){var n=i+1,z=Z[i%12],c=C[i%3];return '<svg viewBox="0 0 120 64"><rect x="1" y="1" width="118" height="62" fill="#fff" stroke="'+c+'" stroke-width="2"/><circle cx="36" cy="32" r="22" fill="'+c+'"/><text x="36" y="39" text-anchor="middle" font-size="16" fill="#fff" font-weight="700">'+String(n).padStart(2,'0')+'</text><text x="82" y="39" text-anchor="middle" font-size="22" fill="'+c+'" font-weight="700">'+z+'</text></svg>'}var h='';for(var i=0;i<15;i++){h+='<div class="card">'+svg(i)+'<b>生肖球图 0'+(i+1)+'</b></div>'}document.getElementById('g').innerHTML=h;</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073923">
+<title>生肖图鉴 · 104401.com 独立资料站</title>
+<link rel="stylesheet" href="./racing.css?v=17">
+</head>
+<body data-page="gallery">
+<header class="mast" id="top">
+<div class="frame top">
+<a class="logo" href="./index.html" aria-label="104401 资料首页"><svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true"><path d="M22 2 40 8v14Q39 35 22 42 5 35 4 22V8Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 23 9-11V7l5 4q11 0 11 17l-5-9q3 8-4 15l-6-2q8-6 5-14l-2 5-6 1-3 4-4-2Z" fill="currentColor"/><path fill="#092e20" d="m18 18 4-2-1 2Z"/></svg>港马资料<span></span></a>
+<nav><a href="./index.html" data-page="home">开奖首页</a><a href="./history.html" data-page="history">开奖记录</a><a href="./gallery.html" data-page="gallery">生肖图鉴</a></nav>
+<button id="info" class="iconbtn" aria-label="数据说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v2"/></svg><span>数据说明</span></button>
+</div>
+<div class="frame hero">
+<div class="heroimg"></div>
+<div class="heroText"><div class="eyebrow"><i></i>独立开奖资料站</div><h1>104401<span>.com</span></h1><div class="subtitle">香港赛马会<span>开奖资料</span></div></div>
+</div>
+</header>
+<div class="frame page">
+<div id="preview" hidden></div>
+<div class="sheet">
+<div class="bar"><div id="games" role="group" aria-label="选择彩种"></div><div id="status" role="status">正在读取</div></div>
+<div id="panel"></div>
+</div>
+<main id="main"></main>
+<footer><b>104401.com</b> 独立资料站 · 非官方<br>仅供历史数据查询与规则核对，不提供投注服务。</footer>
+</div>
+<a id="back" href="#top" aria-label="返回顶部" hidden>↑</a>
+<dialog id="about"><form method="dialog"><button aria-label="关闭">×</button></form><h2>数据说明</h2>
+<p>本站独立整理公开资料，与香港赛马会无隶属关系。数据以各发布方为准。页面时间均按北京时间显示，倒计时根据计划推算。</p>
+<p>新港只取已公开的历史记录。香港和新澳分别读取 HongKong、Macau 两条记录，时间依据本站首次完整采集时钟。</p>
+<p>开奖号码即时更新。资料在完整结果到达后锁定，满五小时才核对和开放下一期。新港按发布时间和可见时间中较晚者计算。没有可靠时间时继续等待。</p>
+<p>候选内容只用上期数据生成，缺期、跨年或生肖表切换时暂停跨期核对。历史行按本版规则回算，不能作为当年发布记录或未来结果的依据。黄色只标实际符合的字段。每栏均可展开看规则。</p>
+<p>生肖依据当期数据推算。五行按本站交接的 2026 对照表，其他年份未核验时不列出。</p>
+</dialog>
+<script src="./ledger.js?v=17"></script>
+<script src="./race.js?v=17"></script>
+</body></html>

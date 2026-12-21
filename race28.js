@@ -6,21 +6,17 @@ const attachResultView=(()=>{
  const style=document.createElement('style')
  style.textContent=`
  .rv-panel:not(.rv-all) .rv-miss{display:none!important}
- .rv-panel>.rv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 6px;background:var(--rv-bg,#f0f5fc);border-block:1px solid #0001;box-sizing:border-box;padding:3px 2%;color:#313a3a;font:normal clamp(13px,3.65vw,22px)/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left;white-space:normal}
+ .rv-panel>.rv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 6px;background:var(--rv-bg,#f0f5fc);border-block:1px solid #0001;box-sizing:border-box;padding:3px 2%;color:#313a3a;font:normal clamp(13px,3.65vw,22px)/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left;white-space:normal}
  .rv-panel>.rv-bar button{appearance:none;display:inline-flex;align-items:center;justify-content:center;background:white;border:1px solid currentColor;border-radius:5px;padding:2px .6em;font:inherit;font-weight:600;color:var(--rv-ink,#193c78);min-height:32px;cursor:pointer;white-space:nowrap}
  .rv-panel>.rv-bar button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
- .rv-panel>.rv-bar span{font:inherit;color:inherit}
- .rv-panel>.rv-bar span:before{content:"";display:inline-block;width:.25em;height:1em;vertical-align:-.14em;background:var(--rv-ink,#193c78);margin-right:.45em;border-radius:2px}
  .rv-panel.classic-5{--rv-ink:#294b86;--rv-bg:#eef4ff}
  `
  document.head.append(style)
  return (section,game,rows,verdict)=>{
   const id=game+':'+section.id
-  let count=0,success=0
   for(const row of rows){
    const ok=verdict(row)
    row.classList.toggle('rv-miss',ok===false)
-   if(typeof ok==='boolean'){count++;if(ok)success++}
   }
   let bar=section.querySelector(':scope > .rv-bar')
   if(!rows.length){bar?.remove();return}
@@ -28,20 +24,19 @@ const attachResultView=(()=>{
   if(!bar){
    bar=document.createElement('div')
    bar.className='rv-bar'
-   bar.innerHTML='<span></span><button type="button"></button>'
+   bar.innerHTML='<button type="button"></button>'
    const heading=section.querySelector(':scope > h2,:scope > h3,:scope > h5,:scope > .ss-hd,:scope > .lx-hd,:scope > .ds4-hd')
    if(heading)heading.after(bar)
    else section.prepend(bar)
   }
-  const label=bar.firstElementChild,button=bar.lastElementChild
+  const button=bar.lastElementChild
   const update=()=>{
    const all=full.has(id)
    section.classList.toggle('rv-all',all)
-   const msg=(all?'全部结果':'仅看命中')+' · '+(count?'已核对'+count+'期，中'+success+'期':'暂无已核对期次')
-   if(label.textContent!==msg)label.textContent=msg
    const action=all?'仅看命中':'查看全部'
    if(button.textContent!==action)button.textContent=action
    button.setAttribute('aria-controls',section.id)
+   button.setAttribute('aria-expanded',String(all))
   }
   button.onclick=()=>{if(full.has(id))full.delete(id);else full.add(id);update()}
   update()

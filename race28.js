@@ -243,10 +243,10 @@ function tick(){
   const left=Math.ceil((c.next-t)/1000),parts=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(pad)
   const date=cn(c.next),when=+date.slice(5,7)+'月'+ +date.slice(8,10)+'日 星期'+'日一二三四五六'[new Date(date).getUTCDay()]+' '+c.hm
   $('t-'+g).textContent=due?'核对中':parts.join(':')
-  $('d-'+g).textContent=due?(g==='xg'?'21:30 开始 · 21:33 公布　等待结果':'计划 '+c.hm+'　等待完整结果'):(r&&r.t>=c.last&&r.y===year(c.next)?'第'+no({no:r.no+1})+'期 ':'下期 ')+(g==='xg'?+date.slice(5,7)+'/'+ +date.slice(8,10)+' 21:30开 · 21:33公布':when)
+  $('d-'+g).textContent=due?'计划 '+c.hm+'　等待完整结果':(r&&r.t>=c.last&&r.y===year(c.next)?'第'+no({no:r.no+1})+'期 ':'下期 ')+when
   if(g===key){
-   $('slot').textContent=g==='xg'?'21:30 开始 · 21:33 公布':(due?'计划 '+c.hm:when)+'（北京时间）'
-   const out=due?(g==='xg'?'等待结果':'等待完整结果'):join(parts,(v,i)=>'<b>'+v+'</b>'+(i<2?'<i>:</i>':''))
+   $('slot').textContent=(due?'计划 '+c.hm:when)+'（北京时间）'
+   const out=due?'等待完整结果':join(parts,(v,i)=>'<b>'+v+'</b>'+(i<2?'<i>:</i>':''))
    if($('timer').innerHTML!==out)$('timer').innerHTML=out
   }
  }

@@ -82,9 +82,11 @@ function scroll(){
  if(y<=8||Math.abs(delta)>9){
  hidden=y>40&&delta>0;root.classList.toggle('dock-away',hidden);anchor=y
  }
- tools.lastElementChild.hidden=y<90
+ tools.lastElementChild.hidden=y<80
+ tools.firstElementChild.hidden=y<80 && document.scrollingElement.scrollHeight>innerHeight+80
 }
-addEventListener('scroll',scroll,{passive:true});scroll()
+addEventListener('scroll',scroll,{passive:true});addEventListener('load',scroll);scroll()
+if(window.ResizeObserver)new ResizeObserver(scroll).observe(document.body)
 const ads=[
  ['116','66611','116开奖网','四彩开奖','七尾对照 · 三头精选','四彩历史 · 号码图鉴','scarlet'],
  ['119','99911','119开奖','往期回看','单双分列 · 生肖查询','波色分布 · 走势统计','indigo'],

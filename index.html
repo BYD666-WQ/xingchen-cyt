@@ -24,6 +24,153 @@
 </dialog>
 
 <script src="./ledger28.js?v=28"></script>
-<!-- 兼容旧版更新检测 src="./race.js?v=30" -->
-<script data-build src="./race28.js?v=30"></script>
-</body></html>
+<!-- 兼容旧版更新检测 src="./race.js?v=31" -->
+<script data-build src="./race28.js?v=31"></script>
+<style>html[data-portal] .pv-dock{transition:translate .28s cubic-bezier(.2,.7,.25,1),opacity .24s!important;translate:0 0;will-change:translate}
+html[data-portal].dock-away .pv-dock{translate:0 calc(105% + env(safe-area-inset-bottom))!important;opacity:0!important;pointer-events:none}
+.pv-dock a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px!important}
+.pv-dock a .site-mark{font:1000 clamp(20px,6.4vw,31px)/1 Arial,sans-serif!important;letter-spacing:-.065em;display:flex!important;height:1.04em;align-items:center;justify-content:center;color:inherit}
+.pv-dock .site-mark svg{width:1em!important;height:1em!important;fill:none!important;stroke:currentColor!important}
+.pv-dock .tab-icon{width:auto!important}
+#back[href="#top"]{display:none!important}
+.edge-tools{position:fixed;right:max(8px,calc((100vw - 760px)/2));bottom:calc(76px + env(safe-area-inset-bottom));z-index:890;display:grid;gap:10px;transition:bottom .28s}
+.edge-tools[hidden],.edge-tools button[hidden]{display:none!important}
+.dock-away .edge-tools,html[data-portal="000"] .edge-tools{bottom:calc(20px + env(safe-area-inset-bottom))}
+.edge-tools button{box-sizing:border-box;width:41px;height:41px;border-radius:50%;padding:9px;background:#fffc;border:1px solid #8884;box-shadow:0 3px 13px #0003;color:var(--bright);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.edge-tools svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edge-tools button:active{transform:scale(.91)}
+html:not(.pv-full) [data-rated="yes"] .rv-miss{display:none!important}
+#directory .scope-switch,#manual-dir .scope-switch{display:grid!important;grid-template-columns:1fr 1fr!important;padding:4px!important;gap:5px!important;border-radius:12px;margin:7px;background:#f0eee8;box-shadow:inset 0 1px 4px #40301029;position:static!important}
+.scope-switch button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0;height:43px;border:0;border-radius:9px;font:800 clamp(16px,4.5vw,23px)/1.1 sans-serif;color:#423b35;background:none;cursor:pointer;transition:background .2s}
+.scope-switch button[aria-pressed=true]{color:#fff;background:linear-gradient(var(--bright),var(--deep));box-shadow:0 2px 5px #0003}
+.scope-switch button[aria-pressed=true]:before{content:"";width:.55em;height:.28em;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-.1em)}
+article .links>button:only-child{width:100%;text-align:center}
+html[data-portal] .promo-stack{display:grid;gap:2px;margin:5px auto;padding:2px;width:calc(100% - 6px);box-sizing:border-box;overflow:hidden;border-radius:7px;container-type:inline-size;background:#23160d}
+html[data-portal] .promo-row{isolation:isolate;position:relative;display:grid!important;grid-template-columns:48% 45% 7%;align-items:center;overflow:hidden;height:13cqw;min-height:42px;white-space:nowrap;text-decoration:none;color:white;font-family:Arial,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 86% 0%,#fff5,transparent 55%),repeating-linear-gradient(-42deg,#fff0 0 6px,#fff1 7px 8px),linear-gradient(105deg,var(--a),var(--b));box-shadow:inset 0 1px #fffb,inset 0 -1px #0004}
+.promo-row:before{content:"";position:absolute;left:-5%;width:52%;top:-2%;height:105%;background:linear-gradient(120deg,#ffecab,#fff 51%,#fff2ba);transform:skew(-16deg);box-shadow:3px 0 #ffca40,6px 0 #fff6;z-index:-1}
+.promo-row:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(102deg,transparent 40%,#fff9,transparent 60%);transform:translateX(-110%);animation:beam 5.5s ease-in-out infinite;animation-delay:calc(.23s * var(--order))}
+.promo-stack .promo-domain{display:block;font-size:8.4cqw;letter-spacing:-.077em;text-align:center;font-weight:1000;line-height:1;transform:skewX(-6deg);color:var(--b);text-shadow:0 1px white,0 2px #0003;padding-right:2cqw}
+.promo-domain b{color:var(--a);font-weight:1000}
+.promo-stack .promo-domain small{font-size:4.7cqw;letter-spacing:-.075em;color:#17181b}
+.promo-stack .promo-info{text-align:center;display:grid;gap:.35cqw;line-height:1.07;text-shadow:0 1px 2px #210000}
+.promo-info>b{font-size:5.7cqw;letter-spacing:.036em;color:#fff8b4;font-weight:1000}
+.promo-info>span{display:grid;overflow:hidden;font-size:3.86cqw;font-weight:800}
+.promo-info i{grid-area:1/1;font-style:normal;animation:turn-ads 6s ease-in-out infinite both;animation-delay:calc(-.42s * var(--order))}
+.promo-info i+i{animation-delay:calc(-3s - .42s * var(--order))}
+.promo-stack em{font:900 8cqw/1 Arial;color:#ffed91;text-align:center}
+.scarlet{--a:#eb0016;--b:#8a0016}.indigo{--a:#e61726;--b:#38129e}.jade{--a:#00874b;--b:#004642}.cobalt{--a:#0755ea;--b:#081367}.plum{--a:#b80457;--b:#480576}.gold{--a:#cb5500;--b:#832000}
+@keyframes beam{0%,62%{transform:translateX(-110%)}88%,100%{transform:translateX(115%)}}
+@keyframes turn-ads{0%,42%{transform:none;opacity:1}49%,50%{transform:translateY(-120%);opacity:0}51%,93%{transform:translateY(120%);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.promo-row:after,.promo-info i{animation:none!important}.promo-info i+i{display:none}.pv-dock,.edge-tools{transition:none!important}}
+
+html[data-portal="157"] .float-sign{transition:translate .28s,opacity .25s}html.dock-away[data-portal="157"] .float-sign{translate:0 130%;opacity:0;pointer-events:none}html[data-portal="157"] .site-mark{font-size:20px!important}html[data-portal="157"] .tab-icon{min-width:35px}html[data-portal="157"] .promo-stack{max-width:500px}
+</style><script>(()=>{
+const id='104',tree=id==='789',hall=id==='157',root=document.documentElement
+const $=s=>document.querySelector(s), all=(s,r=document)=>Array.from(r.querySelectorAll(s))
+const create=(tag,cl,html='')=>{const el=document.createElement(tag);el.className=cl;el.innerHTML=html;return el}
+root.dataset.portal=id
+const colors={'116':['#ac100d','#eb3930'],'119':['#177734','#11ac42'],'104':['#74211b','#c53223'],'206':['#006044','#00aa62'],'789':['#005544','#15806a'],'126':['#85370d','#bd6017'],'157':['#17468e','#236fe6'],'000':['#153978','#2d6ac4']}
+const [deep,bright]=colors[id];root.style.setProperty('--deep',deep);root.style.setProperty('--bright',bright)
+const home='<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>'
+const tools=create('div','edge-tools','<button type="button" aria-label="刷新页面"><svg viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-6v6h6M4 14a8.2 8.2 0 0 0 14 4l3-3m0 6v-6h-6"/></svg></button><button type="button" aria-label="返回顶部"><svg viewBox="0 0 24 24"><path d="M5 3h14M5 14l7-7 7 7M12 7v15"/></svg></button>')
+document.body.append(tools)
+tools.firstElementChild.onclick=()=>location.reload()
+tools.lastElementChild.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+let anchor=scrollY,hidden=false
+function scroll(){
+ const y=Math.min(Math.max(scrollY,0),Math.max(0,document.scrollingElement.scrollHeight-innerHeight))
+ const delta=y-anchor
+ if(y<=8||Math.abs(delta)>9){
+ hidden=y>40&&delta>0;root.classList.toggle('dock-away',hidden);anchor=y
+ }
+ tools.lastElementChild.hidden=y<90
+}
+addEventListener('scroll',scroll,{passive:true});scroll()
+const ads=[
+ ['116','66611','116开奖网','四彩开奖','七尾对照 · 三头精选','四彩历史 · 号码图鉴','scarlet'],
+ ['119','99911','119开奖','往期回看','单双分列 · 生肖查询','波色分布 · 走势统计','indigo'],
+ ['104','401','香港赛马会','港马资料','历史开奖 · 三彩对照','三彩记录 · 号码图鉴','cobalt'],
+ ['206','602','香港钱多多','钱多多','平特一尾 · 生肖对照','五尾主三码 · 双波中特','jade'],
+ ['789','012','新港摇钱树','摇钱树','手编资料 · 三头中特','七尾中特 · 六肖六码','plum'],
+ ['126','621','新港横财富','横财富','四彩同看 · 逐期回顾','号码图鉴 · 开奖走势','gold']
+].filter(a=>a[0]!==id)
+function stack(offset=0,n=5){
+ const list=create('div','promo-stack')
+ list.setAttribute('aria-label','站内广告')
+ for(let i=0;i<n;i++){
+ const [num,end,brand,short,a,b,palette]=ads[(i+offset+Number(id))%ads.length]
+ const link=create('a','promo-row '+palette,'<span class="promo-domain"><b>'+num+'</b>'+end+'<small>.com</small></span><span class="promo-info"><b>'+brand+'</b><span><i>'+a+'</i><i>'+b+'</i></span></span><em>›</em>')
+ link.href='https://'+num+end+'.com/';link.rel='noopener sponsored';link.style.setProperty('--order',i)
+ list.append(link)
+ }
+ return list
+}
+let active=''
+function filter(){
+ const dir=tree?$('#manual-dir'):$('#directory')
+ if(!dir)return
+ const target=all('[data-rated="yes"]')
+ if(!target.length)return
+ const game=$('#games [aria-pressed=true],#games .active,#games .on')?.textContent.trim()||'xg'
+ let pick=dir.querySelector('.scope-switch')
+ if(!pick){
+ pick=create('nav','scope-switch','<button type="button">仅看命中</button><button type="button">查看全部</button>')
+ pick.setAttribute('aria-label','带准、中标记的资料')
+ dir.append(pick)
+ }
+ let expanded=false
+ try{expanded=sessionStorage.getItem('full-v2-'+game)==='yes'}catch{}
+ function paint(){
+ root.classList.toggle('pv-full',expanded)
+ Array.from(pick.children).forEach((b,i)=>{if(b.getAttribute('aria-pressed')!==String(i===+expanded))b.setAttribute('aria-pressed',i===+expanded)})
+ }
+ pick.onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ expanded=e.target===pick.lastElementChild
+ try{sessionStorage.setItem('full-v2-'+game,expanded?'yes':'no')}catch{}
+ paint()
+ }
+ paint()
+}
+function enhance(){
+ const dock=$('#dock')||$('.nav')||$('.bottomtab')
+ if(dock){
+ dock.classList.add('pv-dock')
+ all('a',dock).forEach((a,i)=>{
+ if(a.querySelector('.site-mark'))return
+ const holder=a.querySelector('.tab-icon')||a
+ all('svg',holder).forEach(v=>v.remove())
+ holder.prepend(create('strong','site-mark',i?id:home))
+ })
+ if(!dock.onfocusin)dock.onfocusin=()=>root.classList.remove('dock-away')
+ }
+ if(hall){const foot=$('.demo-footer');if(foot&&!$('#hall-promo')&&/^#?\/?(lotteryhall|home)?$/.test(location.hash)){const ad=stack(0);ad.id='hall-promo';foot.before(ad)}tools.hidden=!/^#?\/?(lotteryhall|gallery|home)?$/.test(location.hash);return}
+ all('.links a[href="#directory"],.back[href="#directory"]').forEach(a=>a.remove())
+ const slot=$('#overview')||$('#analysis')||$('#ad-start')
+ if(slot&&!$('#sister-ads')){
+ const el=stack();el.id='sister-ads';slot.after(el)
+ }
+ if(tree&&$('#nm-final')&&!$('#manual-dir')){
+ const d=create('section','tree-dir','<h2>资料大全</h2><div>'+[['nm-final','内幕精选'],['wuxiao','五肖五码'],['santou','高手三头'],['shuangbo','必赢双波'],['danshuang','单双'],['liuxiao','六肖六码'],['qiwei','七尾中特'],['sisha','死杀三肖'],['pingte','平特①肖'],['ds4','单双四肖']].map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')+'</div>')
+ d.id='manual-dir';$('#nm-final').before(d)
+ if($('.ref-links'))$('.ref-links').replaceWith(stack(0))
+ else d.before(stack(0))
+ }
+ if(tree&&$('#manual-dir')&&!$('#tree-ad')&&!$('.promo-stack')){let s=stack();s.id='tree-ad';$('#manual-dir').before(s)}
+ if(tree&&$('.ref-links')&&$('#manual-dir'))$('.ref-links').remove()
+ if(!hall){
+ all('a.partner').forEach((a,i)=>{const target=ads.findIndex(ad=>a.hostname.startsWith(ad[0]));a.replaceWith(stack(target<0?i:target+ads.length-Number(id)%ads.length,1))})
+
+ filter()
+ }
+}
+document.addEventListener('portal-rated',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;enhance()})}})
+let scheduled=false
+const mo=new MutationObserver(list=>{
+ if(scheduled||!list.some(m=>[...m.addedNodes].some(a=>a.nodeType===1)))return
+ scheduled=true;requestAnimationFrame(()=>{scheduled=false;enhance()})
+})
+mo.observe(document.body,{subtree:true,childList:true})
+addEventListener('hashchange',enhance);enhance()
+})()
+</script></body></html>

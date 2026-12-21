@@ -1,47 +1,11 @@
 'use strict'
 const {names,cycle,all,year,time,stamp,clock,phase,parse,library,sign,cn,pad,odd,wx,wave}=Ledger
-// Only settled rows take part in the filter. Keep the original window and denominators.
-const attachResultView=(()=>{
- const full=new Set()
- const style=document.createElement('style')
- style.textContent=`
- .rv-panel:not(.rv-all) .rv-miss{display:none!important}
- .rv-panel>.rv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 6px;background:var(--rv-bg,#f0f5fc);border-block:1px solid #0001;box-sizing:border-box;padding:3px 2%;color:#313a3a;font:normal clamp(13px,3.65vw,22px)/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left;white-space:normal}
- .rv-panel>.rv-bar button{appearance:none;display:inline-flex;align-items:center;justify-content:center;background:white;border:1px solid currentColor;border-radius:5px;padding:2px .6em;font:inherit;font-weight:600;color:var(--rv-ink,#193c78);min-height:32px;cursor:pointer;white-space:nowrap}
- .rv-panel>.rv-bar button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
- .rv-panel.classic-5{--rv-ink:#294b86;--rv-bg:#eef4ff}
- `
- document.head.append(style)
- return (section,game,rows,verdict)=>{
-  const id=game+':'+section.id
-  for(const row of rows){
-   const ok=verdict(row)
-   row.classList.toggle('rv-miss',ok===false)
-  }
-  let bar=section.querySelector(':scope > .rv-bar')
-  if(!rows.length){bar?.remove();return}
-  section.classList.add('rv-panel')
-  if(!bar){
-   bar=document.createElement('div')
-   bar.className='rv-bar'
-   bar.innerHTML='<button type="button"></button>'
-   const heading=section.querySelector(':scope > h2,:scope > h3,:scope > h5,:scope > .ss-hd,:scope > .lx-hd,:scope > .ds4-hd')
-   if(heading)heading.after(bar)
-   else section.prepend(bar)
-  }
-  const button=bar.lastElementChild
-  const update=()=>{
-   const all=full.has(id)
-   section.classList.toggle('rv-all',all)
-   const action=all?'仅看命中':'查看全部'
-   if(button.textContent!==action)button.textContent=action
-   button.setAttribute('aria-controls',section.id)
-   button.setAttribute('aria-expanded',String(all))
-  }
-  button.onclick=()=>{if(full.has(id))full.delete(id);else full.add(id);update()}
-  update()
- }
-})()
+const attachResultView=(section,game,rows,verdict)=>{
+ const rated=!section.querySelector('.tail-sheet') && section.id!=='pick36'
+ if(rated&&section.dataset.rated!=='yes')section.dataset.rated='yes'
+ for(const row of rows)row.classList.toggle('rv-miss',rated&&verdict(row)===false)
+ if(rated)document.dispatchEvent(new Event('portal-rated'))
+}
 
 
 const $=id=>document.getElementById(id),join=(a,fn)=>a.map(fn).join('')
@@ -307,7 +271,7 @@ function archiveCard(c,p,i){
  return `<article class="archive ${isPair?'ar-z6':short?'ar-short':'ar-money'}" id="pick${i}" data-name="${c.name}"><h3>${brand}【${heading}】 <span>${domain}</span></h3>
  ${isPair?'<table><colgroup><col style="width:20%"><col style="width:60%"><col style="width:20%"></colgroup><tbody>'+content+'</tbody></table>':content}
  ${open?`<p class="how">${c.how} 近 ${c.history.length} 期可核对，符合 ${c.history.filter(q=>q.ok).length} 期。${c.preview?'待核对资料取自 '+p.from.id+' 期。':''}</p>`:''}
- <div class="links"><button data-rule="${c.name}" aria-expanded="${open}">${open?'收起 ↑':'规则与回算记录 ↓'}</button><a href="#directory">返回目录 ↑</a></div></article>`
+ <div class="links"><button data-rule="${c.name}" aria-expanded="${open}">${open?'收起 ↑':'规则与回算记录 ↓'}</button></div></article>`
 }
 
 function block(c,p,i){
@@ -323,7 +287,7 @@ function block(c,p,i){
  return `<div class="pickrow" data-verdict="${ok?'hit':'miss'}" title="${r.id}期 · 取自${prior.id}期"><span>${no(r)}期</span>${picks(card,hits)}<strong>${c.scope==='七'?'全期':sign(r.s,r.b)+pad(r.s)}<i class="${ok?'hit':'miss'}">${result}</i></strong></div>`
  })||'<p class="empty">等待连续两期完整记录</p>'}
  ${open?`<p class="how">${c.how} 近 ${played.length} 期可核对，符合 ${played.filter(h=>h.ok).length} 期。${c.preview?'首行取自 '+p.from.id+' 期。':''}</p>`:''}
- <div class="links"><button data-rule="${c.name}" aria-expanded="${open}">${open?'收起 ↑':'规则与回算记录 ↓'}</button><a href="#directory">返回目录 ↑</a></div></article>`
+ <div class="links"><button data-rule="${c.name}" aria-expanded="${open}">${open?'收起 ↑':'规则与回算记录 ↓'}</button></div></article>`
 }
 function advert(k){
  const site=k%2?'11999911':'11666611'
@@ -342,7 +306,7 @@ function books(rows){
  return `<div class="release"><b>${names[key]} ${p.label}期${p.held?'锁定':'待开'}</b><span>${p.held?(p.until?stamp(p.until)+' 起核对':'等待完整采集时间'):'开奖满 5 小时后核对'}</span></div>
  ${analyze(ready[0])}
  <section id="directory"><h2>资料大全<small>${names[key]} · 第${p.label}期</small></h2><div>${join(menus,([id,n],i)=>`<a href="#${id}"><b>${pad(i+1)}</b>${n}<i>›</i></a>`)}</div></section>
- <p class="note">按上期数据回算，黄标为符合项，默认仅看已命中记录，待开和待核对照常显示。「查看全部」可查未中记录。</p>
+ <p class="note">按上期数据回算，黄标为符合项，</p>
  ${join(cards,(c,i)=>block(c,p,i)+([3,10,17,23].includes(i)?advert([3,10,17,23].indexOf(i)):''))}
 
  <div id="materials">${join(moreSections,([id,label,sub,render,extra=''])=>`<section id="${id}"><h2>${label}<small>${sub}</small></h2>${extra}${join(rec.slice(0,6),(q,k)=>`<div class="entry">${id==='element116'&&(q.y!==2026||q.b!==6)?q.issue+' 期五行表待核对':render(q,rec[k+1])}</div>`)||'<p class="empty">等待资料开放</p>'}<a class="back" href="#directory">↑ 返回资料大全</a></section>`)}</div>

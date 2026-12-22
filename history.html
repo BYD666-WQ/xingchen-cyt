@@ -100,8 +100,8 @@ function stack(offset=0,n=5){
  list.setAttribute('aria-label','站内广告')
  for(let i=0;i<n;i++){
  const [num,end,brand,short,a,b,palette]=ads[(i+offset+Number(id))%ads.length]
- const link=create('a','promo-row '+palette,'<span class="promo-domain"><b>'+num+'</b>'+end+'<small>.com</small></span><span class="promo-info"><b>'+brand+'</b><span><i>'+a+'</i><i>'+b+'</i></span></span><em>›</em>')
- link.href='https://'+num+end+'.com/';link.rel='noopener sponsored';link.style.setProperty('--order',i)
+ const link=create('a','promo-row '+palette,'<span class="promo-domain"><b>'+num+'</b>'+end+'<small>'+(num==='126'?' 直达':'.com')+'</small></span><span class="promo-info"><b>'+brand+'</b><span><i>'+a+'</i><i>'+b+'</i></span></span><em>›</em>')
+ link.href=num==='126'?'https://11666611.com/126621/':'https://'+num+end+'.com/';link.rel='noopener sponsored';link.style.setProperty('--order',i)
  list.append(link)
  }
  return list

@@ -168,7 +168,7 @@ function stack(offset=0,n=5){
  const j=(k+offset+Number(id))%ads.length
  const [num,end,brand,short,a,b,palette]=ads[j]
  const mode=layouts[j],label=tagline[j]
- const url='<span class="ad-url"><b>'+num+'</b>'+end+'<small>.com</small></span>'
+ const url='<span class="ad-url"><b>'+num+'</b>'+end+'<small>'+(num==='126'?' 直达':'.com')+'</small></span>'
  const title='<strong>'+brand+'</strong>',tag='<span class="ad-tag">'+label+'</span>'
  const info='<span class="ad-swap"><i>'+a+'</i><i>'+b+'</i></span>'
  const sig='<span class="ad-sig" aria-hidden="true">'+['✦','◆','★','✧','◈','✦'][j]+'</span>'
@@ -181,9 +181,9 @@ function stack(offset=0,n=5){
  url+'<div>'+tag+title+'</div>'
  ]
  const link=create('a','ad-strip layout-'+mode+' '+palette,layoutsHTML[mode])
- link.href='https://'+num+end+'.com/'
+ link.href=num==='126'?'https://11666611.com/126621/':'https://'+num+end+'.com/'
  link.rel='noopener sponsored'
- link.setAttribute('aria-label','广告 · '+brand+' '+num+end+'.com')
+ link.setAttribute('aria-label','广告 · '+brand+' '+(num==='126'?'11666611.com/126621/':num+end+'.com'))
  link.style.setProperty('--beat',(-j*.8)+'s')
  list.append(link)
  }

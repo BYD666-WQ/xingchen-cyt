@@ -177,7 +177,10 @@ if(page==='home'){
  $('play').onclick=()=>{paused=!paused;flip(slide)}
  setInterval(()=>{if(!paused&&!document.hidden&&scrollY<innerHeight)flip(slide+1)},7500)
 }
+function progress(r){return r?.key==='xg'?XG26.count(r.no,r.t):7}
 function tiles(r,mini){
+ const num=progress(r)
+ if(num<7)r={...r,nums:r.nums.map((x,i)=>i<num?x:null)}
  return join(r?.nums||Array(7).fill(null),(n,i)=>(i===6?(mini?'<button data-refresh>刷新</button>':'<i>+</i>'):'')+`<span class="${n?color(n):''}">${n?pad(n):'–'}<b>${n?sign(n,r.b):'–'}</b></span>`)
 }
 function renderPanel(rows){
@@ -185,7 +188,7 @@ function renderPanel(rows){
  $('panel').innerHTML=`<div><b>${r?'第'+no(r)+'期':busy?'读取中':'暂无数据'}</b><a href="${href('history')}">往期记录 ›</a></div>${tiles(r,true)}`
  if(page!=='home')return
  $('timerName').textContent=names[key]+'开奖倒计时'
- const news=join(games,g=>{const q=tables[g]?.[0];return q?`<a href="${href('history',g)}">${names[g]} ${no(q)}期　特 ${sign(q.s,q.b)}${pad(q.s)}　◆　</a>`:''})
+ const news=join(games,g=>{const q=tables[g]?.[0];return q?`<a href="${href('history',g)}">${names[g]} ${no(q)}期　特 ${progress(q)<7?"待开":sign(q.s,q.b)+pad(q.s)}　◆　</a>`:''})
  $('ticker').innerHTML='<div><span>'+news+'</span><span aria-hidden="true">'+news+'</span></div>'
  $('overview').innerHTML=`<h2>三彩开奖<a href="${href('history')}">往期查询 ›</a></h2>`+join(games,g=>{
   const q=tables[g]?.[0]
@@ -196,7 +199,7 @@ function tick(){
  const t=now()
  let need=false
  for(const g of games){
-  const c=clock(g,t,config),r=tables[g]?.[0],due=t-c.last<2700000&&(!r?.t||r.t<c.last)
+  const c=clock(g,t,config||{newhkCountdownTime:'21:33'}),r=tables[g]?.[0],due=t-c.last<2700000&&(!r?.t||r.t<c.last)
   need||=due
   if(page!=='home')continue
   const left=Math.ceil((c.next-t)/1000),parts=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(pad)
@@ -407,7 +410,7 @@ function adopt(g,j){
 async function refresh(){
  if(busy)return
  busy=true;updateState()
- const refreshConfig=!config||now()-lastLoaded>300000
+ const refreshConfig=!config||now()-lastLoaded>20000
  const timerRequest=get('issue-clock').then(v=>{
   clockFailed=!(v?.hk&&v?.xa)
   if(!clockFailed){
@@ -419,10 +422,10 @@ async function refresh(){
    }
   }
  })
+ const cfgReady=refreshConfig?XG26.read().then(v=>{config=v;lastLoaded=now()}):null
  const tasks=[
-  timerRequest,
-  refreshConfig?get('site-config').then(v=>{if(v?.drawTimes){config=v;lastLoaded=now()}}):null,
-  get('manual-draw',v=>parse('xg',v,null,now()).length).then(v=>{adopt('xg',v);render()}),
+  timerRequest,cfgReady,
+  get('manual-draw',v=>parse('xg',v,null,now()).length).then(async v=>{await cfgReady;adopt('xg',v);render()}),
   get('draw',v=>['hk','xa'].some(k=>parse(k,v,null,now()).length)).then(async v=>{
    await timerRequest
    for(const k of ['hk','xa']){
@@ -472,7 +475,7 @@ window.addEventListener('scroll',()=>{$('back').hidden=scrollY<600},{passive:tru
 if(demo){$('preview').hidden=false;$('preview').textContent='离线快照 · '+cn(demo.at).slice(0,16).replace('T',' ')+' · 仅供验收'}
 else{
  setInterval(()=>{if(!document.hidden)refresh()},30000)
- setInterval(tick,1000)
+ XG26.watch(()=>renderPanel(tables[key]||[]),refresh);setInterval(tick,1000)
  window.addEventListener('online',refresh)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh()}})
  let checking=false

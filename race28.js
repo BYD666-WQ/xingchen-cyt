@@ -305,10 +305,9 @@ function books(rows){
  const p=phase(rows,now()),cards=library(rows,now()),ready=rows.filter(r=>r.t&&r.t+Ledger.delay<=now()).slice(0,10)
  lastRelease=p.held?p.until:0
  const rec=ready.map(r=>{const nums=r.nums.map(n=>({c:pad(n),color:wave(n),z:sign(n,r.b),head:Math.floor(n/10),tail:n%10,odd:odd(n),size:n<25?'小':'大',sum:Math.floor(n/10)+n%10}));return {issue:r.id,s:nums[6],nums,y:r.y,b:r.b}})
- const menus=[...cards.map((c,i)=>['pick'+i,c.name]),...moreSections.map(([id,name])=>[id,name]),['atlas','号码图鉴']]
  return `<div class="release"><b>${names[key]} ${p.label}期${p.held?'锁定':'待开'}</b><span>${p.held?(p.until?stamp(p.until)+' 起核对':'等待完整采集时间'):'开奖满 5 小时后核对'}</span></div>
  ${analyze(ready[0])}
- <section id="directory"><h2>资料大全<small>${names[key]} · 第${p.label}期</small></h2><div>${join(menus,([id,n],i)=>`<a href="#${id}"><b>${pad(i+1)}</b>${n}<i>›</i></a>`)}</div></section>
+ <section id="directory"><h2>资料大全<small>${names[key]} · 第${p.label}期</small></h2></section>
  <p class="note">按上期数据回算，黄标为符合项，</p>
  ${join(cards,(c,i)=>block(c,p,i)+([3,10,17,23].includes(i)?advert([3,10,17,23].indexOf(i)):''))}
 

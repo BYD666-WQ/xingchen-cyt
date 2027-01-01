@@ -61,13 +61,28 @@ function parse(key,json,clocks,now=Date.now()){
  }
  return [...result.values()].filter(v=>!bad.has(v.uid)).sort((a,b)=>b.y-a.y||b.no-a.no)
 }
+// The last scheduled draw in Beijing precedes 001, including a leap year's 366.
+function lastOfYear(r){
+ if(!r?.t||year(r.t)!==r.y)return false
+ if(r.key==='hk')return year(clock(r.key,r.t).next)===r.y+1
+ return cn(r.t).slice(5,10)==='12-31'&&r.no===(new Date(Date.UTC(r.y,1,29)).getUTCDate()===29?366:365)
+}
+function follows(r,prior){
+ if(!r||!prior||r.key!==prior.key||!prior.t||r.t<=prior.t)return false
+ if(r.y===prior.y)return r.no===prior.no+1
+ return r.y===prior.y+1&&r.no===1&&lastOfYear(prior)&&
+  (r.key==='hk'||cn(r.t).slice(5,10)==='01-01')
+}
 function phase(rows,now=Date.now()){
  const top=rows[0]
  if(!top)return null
  const until=top.t?top.t+delay:0,held=!until||now<until
- const rollover=!held&&(year(now)>top.y||year(clock(top.key,now).next)>top.y&&top.t>=clock(top.key,now).last)
- const label=rollover?'下':(held?top.no:top.no+1).toString().padStart(3,'0')
- return {held,until,label,from:held?rows[1]:top,top}
+ const rollover=!held&&lastOfYear(top)
+ const number=held?top.no:rollover?1:top.no+1
+ const gap=!held&&!rollover&&year(now)>top.y
+ const label=gap?'下':String(number).padStart(3,'0')
+ const target=held?top.id:String(top.id).length>=7?(top.y+Number(rollover))+label:number
+ return {held,until,label,target,gap,from:held?rows[1]:top,top}
 }
 const sign=(n,b)=>b==null?'—':cycle[(b+49-n)%12],odd=n=>n%2?'单':'双',wild='鼠虎兔龙蛇猴',domestic='牛马羊鸡狗猪'
 const distinct=(a,n,fill=[])=>[...new Set([...a,...fill])].slice(0,n)
@@ -121,7 +136,7 @@ function judge(card,r){
 function review(rows,now=Date.now()){
  return rows.flatMap((r,i)=>{
   const prev=rows[i+1]
-  if(!prev||prev.y!==r.y||prev.no+1!==r.no||prev.b==null||prev.b!==r.b||!prev.t||prev.t>=r.t||r.t+delay>now)return []
+  if(!prev||!follows(r,prev)||prev.b==null||prev.b!==r.b||!prev.t||prev.t>=r.t||r.t+delay>now)return []
   const signs=prev.nums.slice(0,3).map(n=>sign(n,prev.b)),group=odd(prev.s),codes=prev.nums.slice(0,6)
   return [{r,prev,signs,group,codes,parityOK:group===odd(r.s)||signs.includes(sign(r.s,r.b)),codeOK:codes.includes(r.s)}]
  })
@@ -131,17 +146,17 @@ function library(rows,now=Date.now()){
  const works=new Map(),cache=r=>{if(!works.has(r.uid))works.set(r.uid,generate(r));return works.get(r.uid)}
  const pairs=rows.flatMap((r,i)=>{
   const prior=rows[i+1]
-  if(!prior||prior.y!==r.y||prior.no+1!==r.no||prior.b!==r.b||!prior.t||!r.t||r.t<=prior.t||r.t+delay>now)return []
+  if(!prior||!follows(r,prior)||prior.b!==r.b||!prior.t||!r.t||r.t<=prior.t||r.t+delay>now)return []
   return [{r,prior,cards:cache(prior)}]
  })
  const base=p.from
- const valid=base&&base.t&&base.t+delay<=now&&(!p.held||(p.top.y===base.y&&p.top.no===base.no+1&&base.b===p.top.b))
+ const valid=!p.gap&&base&&base.t&&base.t+delay<=now&&(!p.held||(follows(p.top,base)&&base.b===p.top.b))
  const master=valid?cache(base):pairs[0]?.cards||[]
  return master.map((c,i)=>({...c,preview:!!valid,history:pairs.flatMap(({r,prior,cards})=>{
   const card=cards.find(a=>a.name===c.name)
   return card?[{r,prior,card,...judge(card,r)}]:[]
  })}))
 }
-const api={names,time,year,clock,phase,generate,judge,parse,library,review,sign,stamp,pad,cn,delay,wave,wx,all,cycle,odd}
+const api={follows,names,time,year,clock,phase,generate,judge,parse,library,review,sign,stamp,pad,cn,delay,wave,wx,all,cycle,odd}
 if(typeof module==='object')module.exports=api;else global.Ledger=api
 })(globalThis)

@@ -205,7 +205,7 @@ function tick(){
   const left=Math.ceil((c.next-t)/1000),parts=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(pad)
   const date=cn(c.next),when=+date.slice(5,7)+'月'+ +date.slice(8,10)+'日 星期'+'日一二三四五六'[new Date(date).getUTCDay()]+' '+c.hm
   $('t-'+g).textContent=due?'核对中':parts.join(':')
-  $('d-'+g).textContent=due?'计划 '+c.hm+'　等待完整结果':(r&&r.t>=c.last&&r.y===year(c.next)?'第'+no({no:r.no+1})+'期 ':'下期 ')+when
+  $('d-'+g).textContent=due?'计划 '+c.hm+'　等待完整结果':(r&&r.t>=c.last?'第'+no({no:year(c.next)>r.y?1:r.no+1})+'期 ':'下期 ')+when
   if(g===key){
    $('slot').textContent=(due?'计划 '+c.hm:when)+'（北京时间）'
    const out=due?'等待完整结果':join(parts,(v,i)=>'<b>'+v+'</b>'+(i<2?'<i>:</i>':''))
@@ -235,7 +235,7 @@ function archiveCard(c,p,i){
  const limit=isPair?8:c.name==='20码中特'||c.name==='五尾主三码'?3:5
  const previous=c.history.slice(0,open?30:limit)
  const pending={card:c,hits:[],waiting:true}
- const entries=isPair?[...previous.reverse(),pending]:c.name==='20码中特'?[pending,...previous]:[...previous,pending]
+ const entries=!c.preview?(isPair||!money?previous.reverse():previous):isPair?[...previous.reverse(),pending]:c.name==='20码中特'?[pending,...previous]:[...previous,pending]
  function line({r,card,hits,ok,waiting,prior}){
   const issue=(waiting?p.label:no(r))+'期',code=waiting?'':sign(r.s,r.b)+pad(r.s)
   const state=waiting?(p.held?'待核对':'待开'):ok?'准':'错'
@@ -244,15 +244,13 @@ function archiveCard(c,p,i){
   const hilite=(str,k)=>hits[k]?`<mark>${str}</mark>`:str
   const text=k=>hilite(val(k),k)
   const items=card.items.map((_,k)=>text(k))
-  const missing=waiting&&!c.preview
   const tip=waiting?'':`data-verdict="${ok?'hit':'miss'}" title="${r.id}期 · 取自${prior.id}期"`
   if(isPair){
    const half=k=>join([k,k+2,k+4],j=>text(j)+text(j+1)+((j-k)<4?'.':''))
-   return `<tr ${tip}><td>${issue}</td><td>${missing?'资料不足':half(0)+'<br>'+half(6)}</td><td>${waiting?state:'开:<b>'+code+(ok?'中':'错')+'</b>'}</td></tr>`
+   return `<tr ${tip}><td>${issue}</td><td>${half(0)+'<br>'+half(6)}</td><td>${waiting?state:'开:<b>'+code+(ok?'中':'错')+'</b>'}</td></tr>`
   }
   const result=`<strong>${out}</strong>${waiting?'':`<i class="${ok?'good':'bad'}">${state}</i>`}`
   const wrap=(s,cls='')=>`<div class="ar-line ${cls}" ${tip}><span>${issue}:</span>${s}${result}</div>`
-  if(missing)return wrap('<b>连续资料不足</b>')
   if(short){
    const single=c.name==='平特一肖'
    return wrap(`<b>${single?'平特一肖':'单双'}【${single?hilite(val(0)+val(0)+'肖',0):items.join('')}】</b>`)
@@ -283,7 +281,7 @@ function block(c,p,i){
  const type=['sun','jade','seal','sun','stamp','blue','jade','seal','gold','stamp','seal','jade','sun','gold','stamp','sun','jade','blue','seal','stamp','sun','gold','blue','jade'][i]
  return `<article id="pick${i}" class="pick ${type}" data-name="${c.name}"><h3><span>港马资料【${c.name}】</span><small>104401.com</small></h3>
  ${c.name.includes('家野')?'<div class="hint">家禽　牛马羊鸡狗猪　｜　野兽　鼠虎兔龙蛇猴</div>':''}
- <div class="pickrow pending"><span>${p.label}期</span>${c.preview?picks(c):'上期资料不足'}<strong>${p.held?'待核对':'待开'}</strong></div>
+ ${c.preview?`<div class="pickrow pending"><span>${p.label}期</span>${picks(c)}<strong>${p.held?'待核对':'待开'}</strong></div>`:''}
  ${join(played.slice(0,open?30:6),({r,card,hits,ok,prior})=>{
  const exact=hits.some((h,k)=>h&&/^\d\d$/.test(card.items[k].v))
  const result=!ok?'未中':c.scope==='七'?'中':/肖.*码/.test(c.name)?(exact?'码中':'肖中'):'中'
